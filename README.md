@@ -20,6 +20,12 @@ It runs in your browser. No install, no account, no build step.
 
 ![Video Teleprompter showing a script with amber reading arrows](docs/screenshot.png)
 
+## See it in action
+
+[![Watch the 51-second demo: how to add a script, play, set the speed and pause](docs/demo-poster.jpg)](https://jmrashed.github.io/video-teleprompter/docs/demo.mp4)
+
+*51 seconds, with sound and captions. Recorded with the app, then edited to add the drawings.*
+
 ## Features
 
 - Smooth scrolling with a reading marker near the top, close to your camera

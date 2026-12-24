@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="160" viewBox="0 0 640 160" role="img" aria-label="Video Teleprompter">
+  <rect width="640" height="160" rx="24" fill="#17171c"/>
+  <rect x="28" y="28" width="120" height="104" rx="14" fill="#000"/>
+  <g stroke="#f5f3ee" stroke-width="8" stroke-linecap="round">
+    <path d="M64 56h48" opacity=".35"/>
+    <path d="M58 80h60"/>
+    <path d="M66 104h44" opacity=".35"/>
+  </g>
+  <path d="M36 68l14 12-14 12z M140 68l-14 12 14 12z" fill="#ffc247"/>
+  <g font-family="Verdana, DejaVu Sans, sans-serif" fill="#f5f3ee">
+    <text x="176" y="80" font-size="38" font-weight="700" textLength="432" lengthAdjust="spacingAndGlyphs">Video Teleprompter</text>
+    <text x="176" y="115" font-size="20" fill="#ffc247">Read, record and go live</text>
+  </g>
+</svg>

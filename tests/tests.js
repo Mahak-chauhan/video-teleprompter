@@ -38,6 +38,11 @@ addEventListener("load", () => setTimeout(async () => {
         record(); await sleep(1500); ok("stop gives a video", !recorder && saveLink.href.startsWith("blob:") && /\.(mp4|webm)$/.test(saveLink.download));
         cameraOff(); ok("camera stops", !camera && recordButton.hidden);
 
+        await cameraOn(); saveLink.removeAttribute("href");
+        restart(); record(); await sleep(4500);
+        camera.getTracks()[0].dispatchEvent(new Event("ended")); await sleep(1500);
+        ok("lost camera saves the video and switches off", !camera && !recorder && saveLink.href.startsWith("blob:"));
+
         let threw = false;
         try { applyConfig("{}"); } catch { threw = true; }
         ok("rejects a file without a script", threw);

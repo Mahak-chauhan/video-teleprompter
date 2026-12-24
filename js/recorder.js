@@ -13,6 +13,8 @@ async function cameraOn() {
             audio: true
         });
         preview.srcObject = camera;
+        // unplugged, permission withdrawn or taken by a phone call: save and switch off
+        camera.getTracks().forEach(track => track.onended = cameraOff);
         document.body.classList.add("filming");
         cameraButton.textContent = "Camera off";
         recordButton.hidden = false;
@@ -53,7 +55,9 @@ function beginRecording() {
     const show = () => $("recording").textContent = `● ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
     show();
     recordTimer = setInterval(() => { seconds++; show(); }, 1000);
-    navigator.wakeLock?.request("screen").then(lock => screenLock = lock).catch(() => {});
+    navigator.wakeLock?.request("screen")
+        .then(lock => recorder ? screenLock = lock : lock.release()) // stopped before the lock arrived
+        .catch(() => {});
 }
 
 function stopRecording() {

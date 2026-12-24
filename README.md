@@ -1,4 +1,17 @@
-# Video Teleprompter
+<h1 align="center"><img src="docs/logo.svg" alt="Video Teleprompter" width="520"></h1>
+
+<p align="center">
+
+[![Version](https://img.shields.io/github/v/release/jmrashed/video-teleprompter?label=version)](https://github.com/jmrashed/video-teleprompter/releases/latest)
+[![Tests](https://github.com/jmrashed/video-teleprompter/actions/workflows/test.yml/badge.svg)](https://github.com/jmrashed/video-teleprompter/actions/workflows/test.yml)
+[![Downloads](https://img.shields.io/github/downloads/jmrashed/video-teleprompter/total)](https://github.com/jmrashed/video-teleprompter/releases)
+[![Contributors](https://img.shields.io/github/contributors/jmrashed/video-teleprompter)](https://github.com/jmrashed/video-teleprompter/graphs/contributors)
+[![Last commit](https://img.shields.io/github/last-commit/jmrashed/video-teleprompter)](https://github.com/jmrashed/video-teleprompter/commits/main)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+</p>
+
+<p align="center">No sign-up · No analytics · Your script and videos stay on your device · Open source</p>
 
 A free teleprompter for people who record videos or go live while reading a script.
 It runs in your browser. No install, no account, no build step.
@@ -93,6 +106,13 @@ depending on the browser. Reports from other browsers and phones are welcome.
 | `data/script.json` | Default speech and settings |
 | `tests/` | Browser tests |
 
-## Contributing
+## Versions and downloads
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Released under the [MIT License](LICENSE).
+Get the latest zip from [Releases](https://github.com/jmrashed/video-teleprompter/releases/latest). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+Versions follow `major.minor.patch`.
+
+## Contributors
+
+[![Contributors](https://contrib.rocks/image?repo=jmrashed/video-teleprompter)](https://github.com/jmrashed/video-teleprompter/graphs/contributors)
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) to join in. Released under the [MIT License](LICENSE).

@@ -29,6 +29,15 @@ addEventListener("load", () => setTimeout(async () => {
         $("undo-button").click(); ok("undo restores script", speech.textContent === long);
         ok("markdown cleaned", stripMarkdown("# Hi **there**") === "Hi there");
 
+        const savedMirror = () => JSON.parse(localStorage.getItem("teleprompter-prefs") || "{}").mirror;
+        key("KeyM");
+        ok("mirror toggles on and saves", document.body.classList.contains("mirror") && savedMirror() === true);
+        document.body.classList.remove("mirror");
+        loadPrefs();
+        ok("mirror restores on load", document.body.classList.contains("mirror"));
+        key("KeyM");
+        ok("mirror toggles off and saves", !document.body.classList.contains("mirror") && savedMirror() === false);
+
         HTMLAnchorElement.prototype.click = function () {}; // no real download in tests
         await cameraOn(); ok("camera starts", !!camera && !recordButton.hidden);
         restart(); record(); ok("record waits for countdown", waiting && !recorder);

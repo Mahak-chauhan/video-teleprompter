@@ -150,9 +150,18 @@ function changeFont(direction) {
     savePrefs();
 }
 
+function toggleMirror() {
+    document.body.classList.toggle("mirror");
+    savePrefs();
+}
+
 function savePrefs() {
     try {
-        localStorage.setItem("teleprompter-prefs", JSON.stringify({ speed: +speed.value, fontSize }));
+        localStorage.setItem("teleprompter-prefs", JSON.stringify({
+            speed: +speed.value,
+            fontSize,
+            mirror: document.body.classList.contains("mirror")
+        }));
     } catch {} // storage blocked: settings just last until the page closes
 }
 
@@ -161,6 +170,9 @@ function loadPrefs() {
         const prefs = JSON.parse(localStorage.getItem("teleprompter-prefs")) || {};
         if (Number.isFinite(prefs.speed)) speed.value = prefs.speed;
         if (Number.isFinite(prefs.fontSize)) setFont(prefs.fontSize);
+        if (typeof prefs.mirror === "boolean") {
+            document.body.classList.toggle("mirror", prefs.mirror);
+        }
     } catch {}
     render();
 }
@@ -238,7 +250,7 @@ addEventListener("keydown", e => {
         PageDown: () => moveText(-1),
         KeyR: restart,
         KeyF: fullscreen,
-        KeyM: () => document.body.classList.toggle("mirror")
+        KeyM: toggleMirror
     };
     if (actions[e.code]) {
         e.preventDefault();

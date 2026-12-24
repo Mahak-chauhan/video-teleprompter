@@ -1,0 +1,12 @@
+{
+  "speed": 20,
+  "fontSize": 48,
+  "script": [
+    "Hello, and welcome!",
+    "This is a sample script. Replace it with your own words.",
+    "Press Play, wait for the countdown, and look at the camera.",
+    "Read at your normal speaking pace. If the words move too fast, press the minus button. If they move too slowly, press the plus button.",
+    "Leave a short pause between paragraphs. It helps you breathe, and it helps your viewers follow along.",
+    "Thank you for watching. See you next time!"
+  ]
+}

@@ -1,0 +1,374 @@
+const $ = id => document.getElementById(id);
+const speech = $("speech"), playButton = $("play-button"), speed = $("speed");
+let fontSize = innerWidth <= 700 ? 30 : 48;
+let position = 0;      // top of the text, in pixels from the top of the screen
+let playing = false;
+let held = false;      // paused only because the mouse is over Pause
+let ready = false;     // a script is loaded
+let frame, lastTime, idleTimer, countTimer, toastTimer, wakeLock;
+let undo = null;
+let place = 0;         // how far through the speech, 0 to 1
+
+const startPos = () => innerHeight * 0.35;
+const endPos = () => startPos() - Math.max(0, speech.offsetHeight - fontSize * 1.6);
+const done = () => (startPos() - position) / (startPos() - endPos() || 1);
+
+function render() {
+    place = Math.min(1, Math.max(0, done()));
+    speech.style.transform = `translateY(${position}px)`;
+    $("progress").style.transform = `scaleX(${place})`;
+    // here, so Restart and Back also change "Again" back to "Play"
+    if (!playing && !held && !countTimer) {
+        playButton.textContent = ready && position <= endPos() && position < startPos() ? "↺ Again" : "▶ Play";
+    }
+    const left = Math.max(0, Math.ceil((position - endPos()) / speed.value));
+    $("time-left").textContent = ready ? `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")} left` : "";
+    $("speed-value").value = speed.value;
+    $("font-value").value = fontSize;
+
+    // grey out what cannot be used right now
+    const off = {
+        restart: !ready, back: !ready, next: !ready,
+        slower: speed.value === speed.min, faster: speed.value === speed.max,
+        smaller: fontSize <= 20, bigger: fontSize >= 100
+    };
+    for (const name in off) document.querySelector(`[data-action="${name}"]`).disabled = off[name];
+    playButton.disabled = !ready;
+}
+
+function animate(now) {
+    // time-based, so the speed is the same on 60 Hz and 120 Hz screens
+    position -= speed.value * Math.min(now - lastTime, 100) / 1000;
+    lastTime = now;
+    if (position <= endPos()) {
+        position = endPos();
+        pause();
+    }
+    render();
+    if (playing) frame = requestAnimationFrame(animate);
+}
+
+// From the top you get 3, 2, 1 to look at the camera. In the middle it starts at once.
+function start() {
+    if (!ready || playing || countTimer) return;
+    if (position <= endPos()) position = startPos();
+    render();
+    if (position < startPos()) return run();
+
+    let left = 3;
+    playButton.textContent = "Cancel";
+    $("countdown").textContent = left;
+    countTimer = setInterval(() => {
+        if (--left) $("countdown").textContent = left;
+        else run();
+    }, 1000);
+}
+
+function stopCount() {
+    clearInterval(countTimer);
+    countTimer = 0;
+    $("countdown").textContent = "";
+}
+
+function run() {
+    stopCount();
+    playing = true;
+    held = false;
+    playButton.textContent = "⏸ Pause";
+    lastTime = performance.now();
+    frame = requestAnimationFrame(animate);
+    // stop the screen from going dark while recording
+    navigator.wakeLock?.request("screen")
+        .then(lock => playing && !wakeLock ? wakeLock = lock : lock.release())
+        .catch(() => {});
+    wake();
+}
+
+function pause() {
+    playing = false;
+    held = false;
+    cancelAnimationFrame(frame);
+    stopCount();
+    wakeLock?.release().catch(() => {});
+    wakeLock = null;
+    render();
+    wake();
+}
+
+function toggle() {
+    playing || held || countTimer ? pause() : start();
+}
+
+// Show the controls, then hide them again while the text is moving.
+function wake() {
+    document.body.classList.remove("idle");
+    clearTimeout(idleTimer);
+    if (playing) idleTimer = setTimeout(() => document.body.classList.add("idle"), 2500);
+}
+
+function restart() {
+    pause();
+    position = startPos();
+    render();
+}
+
+// -1 moves the text up (forward), 1 moves it down (back)
+function moveBy(pixels) {
+    position = Math.max(endPos(), Math.min(startPos(), position + pixels));
+    render();
+}
+
+function moveText(direction) {
+    moveBy(direction * fontSize * 3.2);
+}
+
+function changeSpeed(direction) {
+    direction > 0 ? speed.stepUp() : speed.stepDown();
+    render();
+    savePrefs();
+}
+
+// keeps your place in the speech when the text size or window changes
+function applyFont() {
+    speech.style.fontSize = fontSize + "px";
+    // the arrows follow the middle of the line being read
+    document.documentElement.style.setProperty("--reading-size", fontSize + "px");
+}
+
+function setFont(size) {
+    const at = place;
+    fontSize = Math.max(20, Math.min(100, size));
+    applyFont();
+    position = startPos() - at * (startPos() - endPos());
+    render();
+}
+
+function changeFont(direction) {
+    setFont(fontSize + direction * 4);
+    savePrefs();
+}
+
+function savePrefs() {
+    try {
+        localStorage.setItem("teleprompter-prefs", JSON.stringify({ speed: +speed.value, fontSize }));
+    } catch {} // storage blocked: settings just last until the page closes
+}
+
+function loadPrefs() {
+    try {
+        const prefs = JSON.parse(localStorage.getItem("teleprompter-prefs")) || {};
+        if (Number.isFinite(prefs.speed)) speed.value = prefs.speed;
+        if (Number.isFinite(prefs.fontSize)) setFont(prefs.fontSize);
+    } catch {}
+    render();
+}
+
+function toast(message, undoAction = null) {
+    undo = undoAction;
+    $("toast-text").textContent = message;
+    $("undo-button").hidden = !undo;
+    $("toast").hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => $("toast").hidden = true, 8000);
+}
+
+function fullscreen() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen?.();
+}
+
+// Hovering Pause holds the text; moving away resumes. A click keeps it paused.
+playButton.addEventListener("pointerenter", e => {
+    if (e.pointerType !== "mouse" || !playing) return;
+    pause();
+    held = true;
+    playButton.textContent = "⏸ Paused";
+});
+playButton.addEventListener("pointerleave", () => { if (held) run(); });
+playButton.addEventListener("click", toggle);
+
+speed.addEventListener("input", () => { render(); savePrefs(); });
+addEventListener("resize", () => setFont(fontSize));
+addEventListener("pointermove", wake);
+addEventListener("pointerdown", wake);
+// a mouse click must not leave focus behind: it would keep the controls on screen
+addEventListener("click", e => { if (e.detail) e.target.closest(".dock button")?.blur(); }, true);
+
+// drag the text with a finger or the mouse; a plain click plays or pauses
+let dragY = null, dragged = false;
+$("stage").addEventListener("pointerdown", e => {
+    if (e.button !== 0) return;
+    dragY = e.clientY;
+    dragged = false;
+    $("stage").setPointerCapture(e.pointerId);
+});
+$("stage").addEventListener("pointermove", e => {
+    if (dragY === null || !ready || (!dragged && Math.abs(e.clientY - dragY) < 8)) return;
+    dragged = true;
+    moveBy(e.clientY - dragY);
+    dragY = e.clientY;
+});
+$("stage").addEventListener("pointerup", () => dragY = null);
+$("stage").addEventListener("pointercancel", () => dragY = null);
+$("stage").addEventListener("click", () => {
+    if (!ready) openEditor();
+    else if (!dragged) toggle();
+});
+
+const dialogOpen = () => document.querySelector("dialog[open]");
+addEventListener("wheel", e => {
+    if (dialogOpen() || !ready) return;
+    moveBy(-e.deltaY);
+    wake();
+}, { passive: true });
+document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
+
+addEventListener("keydown", e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || dialogOpen()) return;
+    // a button reached with Tab keeps its normal Space / Enter behaviour
+    if (e.code === "Space" && e.target.matches("button:focus-visible")) return;
+
+    const actions = {
+        Space: toggle,
+        ArrowUp: () => changeSpeed(1),
+        ArrowDown: () => changeSpeed(-1),
+        PageUp: () => moveText(1),
+        PageDown: () => moveText(-1),
+        KeyR: restart,
+        KeyF: fullscreen,
+        KeyM: () => document.body.classList.toggle("mirror")
+    };
+    if (actions[e.code]) {
+        e.preventDefault();
+        if (e.repeat && ["Space", "KeyR", "KeyF", "KeyM"].includes(e.code)) return;
+        actions[e.code]();
+    }
+});
+
+// Script and settings come from a JSON file. Throws if the file is not usable.
+function applyConfig(json) {
+    const config = JSON.parse(json);
+    const lines = [].concat(config?.script);
+    if (!lines.every(line => typeof line === "string") || !lines.join("").trim()) {
+        throw new Error("the script is empty, or it is not written as text in quotes");
+    }
+    ready = true;
+    speech.textContent = lines.join("\n\n");
+    if (Number.isFinite(config.speed)) speed.value = config.speed;
+    if (Number.isFinite(config.fontSize) && innerWidth > 700) setFont(config.fontSize);
+    restart();
+}
+
+// Use a script and remember it for next time.
+function use(json) {
+    let previous = null, saved = true;
+    try { previous = localStorage.getItem("teleprompter"); } catch {}
+    applyConfig(json);
+    try { localStorage.setItem("teleprompter", json); } catch { saved = false; }
+    savePrefs();
+    toast(saved ? "Script loaded" : "Script loaded, but this browser could not save it",
+        previous && previous !== json ? () => use(previous) : null);
+}
+
+// Plain text (pasted or from a .txt file) goes through the same path as JSON.
+function useText(text) {
+    const clean = text.replace(/\r\n?/g, "\n").replace(/\n\s*\n/g, "\n\n").trim();
+    use(JSON.stringify({ script: clean }));
+}
+
+// Remove Markdown symbols so they are not read aloud.
+function stripMarkdown(md) {
+    return md.replace(/\r\n?/g, "\n")
+        .replace(/^\uFEFF?---\n[\s\S]*?\n---\n/, "")            // front matter
+        .replace(/^ *([-*_])( *\1){2,} *$/gm, "")               // divider lines
+        .replace(/^ *(#{1,6} +|> ?|[-*+] +)/gm, "")             // headings, quotes, bullets
+        .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")              // links, images
+        .replace(/(\*\*|__|~~)(.+?)\1/g, "$2")                  // bold, strikethrough
+        .replace(/(?<!\w)([*_])(?!\s)([^\n]+?)\1(?!\w)/g, "$2") // italic
+        .replace(/`/g, "");
+}
+
+function openEditor() {
+    pause();
+    $("editor-text").value = ready ? speech.textContent : "";
+    $("editor").returnValue = "";
+    $("editor").showModal();
+}
+
+$("editor").addEventListener("close", function () {
+    if (this.returnValue !== "use") return;
+    try {
+        useText($("editor-text").value);
+    } catch (error) {
+        toast(`Could not use that script: ${error.message}`);
+    }
+});
+
+async function openFile(file) {
+    if (!file) return;
+    try {
+        if (!/\.(txt|md|markdown|json)$/i.test(file.name)) throw new Error("use a .txt, .md or .json file");
+        const content = await file.text();
+        if (/\.json$/i.test(file.name)) use(content);
+        else useText(/\.(md|markdown)$/i.test(file.name) ? stripMarkdown(content) : content);
+    } catch (error) {
+        toast(`Could not open ${file.name}: ${error.message}`);
+    }
+}
+
+$("file-input").addEventListener("change", function () {
+    openFile(this.files[0]);
+    this.value = ""; // so the same file can be opened again after editing
+});
+// without preventDefault, a dropped file would replace the whole page
+const isFileDrag = e => e.dataTransfer.types.includes("Files");
+addEventListener("dragover", e => { if (isFileDrag(e)) e.preventDefault(); });
+addEventListener("drop", e => {
+    if (!isFileDrag(e)) return;
+    e.preventDefault();
+    openFile(e.dataTransfer.files[0]);
+});
+$("undo-button").addEventListener("click", () => {
+    const action = undo;
+    $("toast").hidden = true;
+    action?.();
+});
+
+// Your last pasted or opened script comes first, then data/script.json (needs a web server).
+async function load() {
+    try {
+        applyConfig(localStorage.getItem("teleprompter"));
+    } catch {
+        try {
+            const response = await fetch("data/script.json", { cache: "no-store" });
+            if (!response.ok) throw new Error("not found");
+            applyConfig(await response.text());
+        } catch {
+            speech.textContent = "Add your speech.\n\nClick here to paste it, or drop a file on the page.";
+            restart();
+        }
+    }
+    loadPrefs();
+}
+
+const buttonActions = {
+    restart,
+    back: () => moveText(1),
+    next: () => moveText(-1),
+    slower: () => changeSpeed(-1),
+    faster: () => changeSpeed(1),
+    smaller: () => changeFont(-1),
+    bigger: () => changeFont(1),
+    paste: openEditor,
+    open: () => $("file-input").click(),
+    fullscreen,
+    help: () => { pause(); $("help").showModal(); }
+};
+document.querySelector('[data-action="fullscreen"]').hidden = !document.fullscreenEnabled;
+document.querySelectorAll("[data-action]").forEach(button => {
+    button.addEventListener("click", () => buttonActions[button.dataset.action]());
+});
+
+applyFont();
+load();
+document.fonts.ready.then(render);

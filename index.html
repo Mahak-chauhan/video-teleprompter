@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Teleprompter</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+
+<link href="css/teleprompter.css" rel="stylesheet">
+<script src="js/teleprompter.js" defer></script>
+</head>
+
+<body>
+
+<div id="stage"><div id="speech"></div></div>
+<div class="cue left"></div>
+<div class="cue right"></div>
+<div id="progress"></div>
+<div id="countdown" aria-live="assertive"></div>
+<div id="toast" role="status" hidden><span id="toast-text"></span><button id="undo-button">Undo</button></div>
+
+<div class="dock">
+    <div class="group">
+        <button data-action="restart" title="Start again (R)" aria-label="Start again">↺</button>
+        <button data-action="back" title="Go back (Page Up)">Back</button>
+        <button id="play-button" title="Play or pause (Space)">▶ Play</button>
+        <button data-action="next" title="Go forward (Page Down)">Forward</button>
+    </div>
+    <div class="group">
+        <label class="name" for="speed">Speed</label>
+        <button data-action="slower" title="Slower (Down arrow)" aria-label="Slower">−</button>
+        <input type="range" id="speed" min="5" max="150" step="5" value="20">
+        <output id="speed-value"></output>
+        <button data-action="faster" title="Faster (Up arrow)" aria-label="Faster">+</button>
+    </div>
+    <div class="group">
+        <span class="name">Text</span>
+        <button data-action="smaller" aria-label="Smaller text">A−</button>
+        <output id="font-value"></output>
+        <button data-action="bigger" aria-label="Bigger text">A+</button>
+    </div>
+    <div class="group">
+        <span id="time-left"></span>
+        <button data-action="paste">Paste script</button>
+        <button data-action="open" title="Open a .txt, .md or .json file">Open file</button>
+        <input type="file" id="file-input" accept=".txt,.md,.markdown,.json,text/plain,text/markdown,application/json" hidden>
+        <button data-action="fullscreen" title="Full screen (F)" aria-label="Full screen">⛶</button>
+        <button data-action="help" class="keys-only" title="Keyboard shortcuts" aria-label="Keyboard shortcuts">?</button>
+    </div>
+</div>
+
+<dialog id="editor" aria-label="Your script">
+    <form method="dialog">
+        <textarea id="editor-text" placeholder="Paste or type your script here. Leave an empty line between paragraphs."></textarea>
+        <div class="group">
+            <button value="cancel">Cancel</button>
+            <button value="use" class="primary">Use this script</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog id="help" aria-label="Keyboard shortcuts">
+    <form method="dialog">
+        <dl>
+            <dt>Space</dt><dd>Play or pause</dd>
+            <dt>↑ ↓</dt><dd>Faster or slower</dd>
+            <dt>Page Up, Page Down</dt><dd>Go back or forward</dd>
+            <dt>R</dt><dd>Start again</dd>
+            <dt>M</dt><dd>Mirror the text, for teleprompter glass</dd>
+            <dt>F</dt><dd>Full screen</dd>
+        </dl>
+        <p>You can also drag the text, use the mouse wheel, or drop a script file on the page.</p>
+        <div class="group"><button class="primary">Close</button></div>
+    </form>
+</dialog>
+
+</body>
+</html>

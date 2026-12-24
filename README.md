@@ -1,0 +1,84 @@
+# Video Teleprompter
+
+A free teleprompter for people who record videos or go live while reading a script.
+It runs in your browser. No install, no account, no build step.
+
+![Video Teleprompter showing a script with amber reading arrows](docs/screenshot.png)
+
+## Features
+
+- Smooth scrolling with a reading marker near the top, close to your camera
+- 3, 2, 1 countdown, and the time left
+- Paste a script, or open a `.txt`, `.md` or `.json` file (or drop it on the page)
+- Adjustable speed and text size, remembered next time
+- Drag, mouse wheel or keys to move through the text
+- Mirror mode for teleprompter glass, and full screen
+- Keeps the screen awake where the browser supports it
+
+## Quick start
+
+1. Download this project.
+2. Open `index.html`.
+3. Press **Paste script**, then **Play**.
+
+## Recording and live streaming tips
+
+- Put the window just below or beside your camera so your eyes stay near the lens.
+- When streaming with a screen-capture tool, capture your camera or another window, not the teleprompter.
+- Do one practice run to set the speed.
+
+## Keyboard shortcuts
+
+| Key | Action |
+|---|---|
+| Space | Play or pause |
+| Up / Down | Faster or slower |
+| Page Up / Page Down | Go back or forward |
+| R | Start again |
+| M | Mirror |
+| F | Full screen |
+
+Presentation remotes that send Page Up and Page Down can move the text.
+
+## Script files
+
+Plain text works: leave an empty line between paragraphs. A `.json` file can also set defaults:
+
+```json
+{
+  "speed": 20,
+  "fontSize": 48,
+  "script": ["First paragraph.", "Second paragraph."]
+}
+```
+
+The page remembers the last script you pasted or opened. Opened by double-click, it cannot read
+`data/script.json` by itself, so open that file once. On a web server it is read automatically.
+
+## Put it online
+
+It is a static site. On GitHub: **Settings → Pages → Deploy from a branch**, then choose `main` and `/ (root)`.
+Note that `data/script.json` is then public.
+
+## Privacy
+
+Your script stays in your browser; the page does not upload it. The only outside request is for
+the font from Google Fonts. Without internet, the page uses Verdana.
+
+## Browser support
+
+Tested in Microsoft Edge. Reports from other browsers and phones are welcome.
+
+## Project layout
+
+| Path | What it holds |
+|---|---|
+| `index.html` | Buttons and page layout |
+| `css/teleprompter.css` | Colours, fonts, sizes |
+| `js/teleprompter.js` | Scrolling, controls, loading scripts |
+| `data/script.json` | Default speech and settings |
+| `tests/` | Browser tests |
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Released under the [MIT License](LICENSE).

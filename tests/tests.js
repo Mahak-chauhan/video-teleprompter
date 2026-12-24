@@ -1,0 +1,40 @@
+// Runs inside index.html (see run_tests.py), with a fresh browser profile.
+addEventListener("load", () => setTimeout(async () => {
+    const results = [];
+    const ok = (name, value) => results.push((value ? "PASS " : "FAIL ") + name);
+    const sleep = ms => new Promise(done => setTimeout(done, ms));
+    const click = action => document.querySelector(`[data-action="${action}"]`).click();
+    const key = (code, repeat) => document.body.dispatchEvent(new KeyboardEvent("keydown", { code, repeat, bubbles: true }));
+    const long = Array(30).fill("A line of the speech that is long enough to wrap on screen.").join("\n\n");
+
+    try {
+        useText(long);
+        ok("loads a script", ready && speech.textContent === long);
+        const top = position;
+        click("next"); ok("forward", position < top);
+        click("back"); ok("back", position === top);
+        click("faster"); ok("faster", speed.value === "25");
+        click("bigger"); ok("bigger text", fontSize === 52 || fontSize === 34);
+
+        playButton.click(); ok("countdown", $("countdown").textContent === "3");
+        key("Space", true); ok("held Space is ignored", !!countTimer);
+        await sleep(3500); ok("plays after countdown", playing);
+        pause();
+
+        moveBy(-1e7); restart(); ok("restart shows Play", playButton.textContent.includes("Play"));
+        moveBy(-(startPos() - endPos()) / 2);
+        speech.style.maxWidth = "400px"; dispatchEvent(new Event("resize"));
+        ok("resize keeps place", Math.abs(done() - 0.5) < 0.01);
+
+        useText("New words");
+        $("undo-button").click(); ok("undo restores script", speech.textContent === long);
+        ok("markdown cleaned", stripMarkdown("# Hi **there**") === "Hi there");
+
+        let threw = false;
+        try { applyConfig("{}"); } catch { threw = true; }
+        ok("rejects a file without a script", threw);
+    } catch (error) {
+        ok("no crash: " + error.message, false);
+    }
+    document.body.innerHTML = "<pre>" + results.join("\n") + "\nDONE</pre>";
+}, 600));

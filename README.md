@@ -3,12 +3,15 @@
 A free teleprompter for people who record videos or go live while reading a script.
 It runs in your browser. No install, no account, no build step.
 
+**Try it now: https://jmrashed.github.io/video-teleprompter/**
+
 ![Video Teleprompter showing a script with amber reading arrows](docs/screenshot.png)
 
 ## Features
 
 - Smooth scrolling with a reading marker near the top, close to your camera
 - 3, 2, 1 countdown, and the time left
+- Record yourself while reading, with your camera behind the script, and save the video
 - Paste a script, or open a `.txt`, `.md` or `.json` file (or drop it on the page)
 - Adjustable speed and text size, remembered next time
 - Drag, mouse wheel or keys to move through the text
@@ -19,7 +22,15 @@ It runs in your browser. No install, no account, no build step.
 
 1. Download this project.
 2. Open `index.html`.
-3. Press **Paste script**, then **Play**.
+3. Press **Paste script**, then **Play**. To film yourself too, press **Camera**, then **Record**.
+
+Or skip the download and use the [live page](https://jmrashed.github.io/video-teleprompter/).
+
+## Record a video
+
+Press **Camera** and allow the camera and microphone, then **Record**. Press **Stop** to save the video
+to your downloads. The video has your camera and voice only, not the script. It is never uploaded.
+Keep takes short on phones: the video is held in memory until you stop.
 
 ## Recording and live streaming tips
 
@@ -62,12 +73,14 @@ Note that `data/script.json` is then public.
 
 ## Privacy
 
-Your script stays in your browser; the page does not upload it. The only outside request is for
+Your script and your videos stay on your device; the page does not upload them. The camera and
+microphone are used only after you press **Camera** and allow them. The only outside request is for
 the font from Google Fonts. Without internet, the page uses Verdana.
 
 ## Browser support
 
-Tested in Microsoft Edge. Reports from other browsers and phones are welcome.
+Tested in Microsoft Edge, with a simulated camera for recording. Recordings are saved as MP4 or WebM,
+depending on the browser. Reports from other browsers and phones are welcome.
 
 ## Project layout
 
@@ -76,6 +89,7 @@ Tested in Microsoft Edge. Reports from other browsers and phones are welcome.
 | `index.html` | Buttons and page layout |
 | `css/teleprompter.css` | Colours, fonts, sizes |
 | `js/teleprompter.js` | Scrolling, controls, loading scripts |
+| `js/recorder.js` | Camera preview and video recording |
 | `data/script.json` | Default speech and settings |
 | `tests/` | Browser tests |
 

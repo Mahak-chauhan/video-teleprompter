@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- Record video inside the app, with the camera shown behind the script
+- Slimmer controls on sideways phones
+- Tests run in real time and cover recording
+
 ## 1.0.0
 
 First release: scrolling with reading marker, countdown, paste and file import

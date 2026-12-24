@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BROWSERS = [
@@ -28,13 +29,28 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temp:
     test_page = pathlib.Path(temp, "test.html")
     test_page.write_text(page, encoding="utf-8")
     flags = ["--headless=new", "--disable-gpu", f"--user-data-dir={temp}/profile",
-             "--window-size=1200,800", "--virtual-time-budget=20000", "--dump-dom"]
+             "--window-size=1200,800", "--enable-logging=stderr",
+             "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"]
     if os.environ.get("CI"):
         flags.append("--no-sandbox")
-    output = subprocess.run([browser, *flags, test_page.as_uri()], capture_output=True,
-                            text=True, encoding="utf-8", timeout=120).stdout
+    # Results arrive as console lines. Real time, because a fake camera stalls on virtual time.
+    process = subprocess.Popen([browser, *flags, test_page.as_uri()], stdout=subprocess.DEVNULL,
+                               stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace")
+    watchdog = threading.Timer(90, process.kill)
+    watchdog.start()
+    results, done = [], False
+    for line in process.stderr:
+        found = re.search(r'CONSOLE.*?"((?:PASS|FAIL) .*?|DONE)", source', line)
+        if not found:
+            continue
+        if found[1] == "DONE":
+            done = True
+            break
+        results.append(found[1])
+        print(found[1])
+    watchdog.cancel()
+    process.kill()
+    process.wait()
 
-results = re.findall(r"^(?:<[^>]*>)*((?:PASS|FAIL) [^<\n]*)", output, re.M)
-print("\n".join(results))
-if "DONE" not in output or any(line.startswith("FAIL") for line in results):
+if not done or any(line.startswith("FAIL") for line in results):
     sys.exit("Tests failed or did not finish.")

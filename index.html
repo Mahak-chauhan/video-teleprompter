@@ -8,10 +8,13 @@
 
 <link href="css/teleprompter.css" rel="stylesheet">
 <script src="js/teleprompter.js" defer></script>
+<script src="js/recorder.js" defer></script>
 </head>
 
 <body>
 
+<video id="preview" muted autoplay playsinline></video>
+<div id="recording"></div>
 <div id="stage"><div id="speech"></div></div>
 <div class="cue left"></div>
 <div class="cue right"></div>
@@ -38,6 +41,11 @@
         <button data-action="smaller" aria-label="Smaller text">A−</button>
         <output id="font-value"></output>
         <button data-action="bigger" aria-label="Bigger text">A+</button>
+    </div>
+    <div class="group">
+        <button id="camera-button" title="Show your camera behind the script">Camera</button>
+        <button id="record-button" title="Record a video while you read" hidden>● Record</button>
+        <a id="save-video" hidden>Save video</a>
     </div>
     <div class="group">
         <span id="time-left"></span>
@@ -70,6 +78,7 @@
             <dt>F</dt><dd>Full screen</dd>
         </dl>
         <p>You can also drag the text, use the mouse wheel, or drop a script file on the page.</p>
+        <p>To film yourself, press Camera, then Record. Stop saves the video to your downloads.</p>
         <div class="group"><button class="primary">Close</button></div>
     </form>
 </dialog>

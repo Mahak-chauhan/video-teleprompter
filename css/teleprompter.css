@@ -39,6 +39,30 @@ body {
     white-space: pre-line;
 }
 
+/* Camera: a dim mirror behind the words. The saved video is not mirrored and has no text. */
+#preview {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: scaleX(-1);
+    opacity: .45;
+    pointer-events: none;
+    display: none;
+}
+.filming #preview { display: block; }
+.filming #speech { text-shadow: 0 2px 8px #000, 0 0 2px #000; }
+#recording {
+    position: fixed;
+    top: 14px;
+    left: 16px;
+    color: #ff5a52;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+#save-video { color: var(--cue); padding: 8px 4px; }
+
 /* Reading marker: look here, close to the camera */
 .cue {
     position: fixed;
@@ -186,7 +210,7 @@ dd { margin: 0; }
     #play-button { width: 84px; height: 40px; font-size: 15px; }
     output { min-width: 2em; font-size: 14px; }
     #time-left { font-size: 13px; }
-    .name, .long, .keys-only, #speed { display: none; }
+    .name, .long, .keys-only, #speed, #time-left { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
     .dock { transition: none; }

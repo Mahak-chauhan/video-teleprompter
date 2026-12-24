@@ -82,6 +82,7 @@ function run() {
         .then(lock => playing && !wakeLock ? wakeLock = lock : lock.release())
         .catch(() => {});
     wake();
+    dispatchEvent(new Event("scrollstart"));
 }
 
 function pause() {
@@ -93,6 +94,7 @@ function pause() {
     wakeLock = null;
     render();
     wake();
+    dispatchEvent(new Event("scrollstop"));
 }
 
 function toggle() {

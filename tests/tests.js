@@ -1,7 +1,6 @@
 // Runs inside index.html (see run_tests.py), with a fresh browser profile.
 addEventListener("load", () => setTimeout(async () => {
-    const results = [];
-    const ok = (name, value) => results.push((value ? "PASS " : "FAIL ") + name);
+    const ok = (name, value) => console.log((value ? "PASS " : "FAIL ") + name);
     const sleep = ms => new Promise(done => setTimeout(done, ms));
     const click = action => document.querySelector(`[data-action="${action}"]`).click();
     const key = (code, repeat) => document.body.dispatchEvent(new KeyboardEvent("keydown", { code, repeat, bubbles: true }));
@@ -30,11 +29,20 @@ addEventListener("load", () => setTimeout(async () => {
         $("undo-button").click(); ok("undo restores script", speech.textContent === long);
         ok("markdown cleaned", stripMarkdown("# Hi **there**") === "Hi there");
 
+        HTMLAnchorElement.prototype.click = function () {}; // no real download in tests
+        await cameraOn(); ok("camera starts", !!camera && !recordButton.hidden);
+        restart(); record(); ok("record waits for countdown", waiting && !recorder);
+        pause(); ok("countdown can be cancelled", !waiting && !recorder);
+        record(); await sleep(4500); ok("records after countdown", recorder?.state === "recording");
+        pause(); ok("pausing text keeps recording", recorder?.state === "recording");
+        record(); await sleep(1500); ok("stop gives a video", !recorder && saveLink.href.startsWith("blob:") && /\.(mp4|webm)$/.test(saveLink.download));
+        cameraOff(); ok("camera stops", !camera && recordButton.hidden);
+
         let threw = false;
         try { applyConfig("{}"); } catch { threw = true; }
         ok("rejects a file without a script", threw);
     } catch (error) {
         ok("no crash: " + error.message, false);
     }
-    document.body.innerHTML = "<pre>" + results.join("\n") + "\nDONE</pre>";
+    console.log("DONE");
 }, 600));

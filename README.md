@@ -18,6 +18,8 @@ It runs in your browser. No install, no account, no build step.
 
 **Try it now: https://jmrashed.github.io/video-teleprompter/**
 
+**Help wanted:** pick a [good first issue](https://github.com/jmrashed/video-teleprompter/contribute) or test the app on your phone. Questions and ideas go in [Discussions](https://github.com/jmrashed/video-teleprompter/discussions).
+
 ![Video Teleprompter showing a script with amber reading arrows](docs/screenshot.png)
 
 ## See it in action
@@ -111,6 +113,16 @@ depending on the browser. Reports from other browsers and phones are welcome.
 | `js/recorder.js` | Camera preview and video recording |
 | `data/script.json` | Default speech and settings |
 | `tests/` | Browser tests |
+
+## Roadmap
+
+| When | Plan |
+|---|---|
+| Now | Test on [iPhone](https://github.com/jmrashed/video-teleprompter/issues/1), [Firefox and Android](https://github.com/jmrashed/video-teleprompter/issues/2); [remember mirror](https://github.com/jmrashed/video-teleprompter/issues/4); [words per minute](https://github.com/jmrashed/video-teleprompter/issues/5) |
+| Next | [Bangla](https://github.com/jmrashed/video-teleprompter/issues/3); [translations](https://github.com/jmrashed/video-teleprompter/issues/6); [unsaved video warning](https://github.com/jmrashed/video-teleprompter/issues/9) |
+| Later | [Local font](https://github.com/jmrashed/video-teleprompter/issues/7); [offline app](https://github.com/jmrashed/video-teleprompter/issues/8); [long recordings](https://github.com/jmrashed/video-teleprompter/issues/10) |
+
+This is a plan, not a promise of dates.
 
 ## Versions and downloads
 

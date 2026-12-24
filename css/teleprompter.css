@@ -63,6 +63,20 @@ body {
 }
 #save-video { color: var(--cue); padding: 8px 4px; }
 
+/* Project links: out of the way while reading or recording */
+.github { position: fixed; top: 14px; right: 14px; z-index: 1; display: flex; gap: 8px; }
+.github a {
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: var(--key);
+    color: var(--text);
+    font-size: 15px;
+    text-decoration: none;
+}
+.github a:hover { background: #363641; }
+.github a:focus-visible { outline: 3px solid var(--cue); outline-offset: 2px; }
+.idle .github, body:has(#recording:not(:empty)) .github { display: none; }
+
 /* Reading marker: look here, close to the camera */
 .cue {
     position: fixed;

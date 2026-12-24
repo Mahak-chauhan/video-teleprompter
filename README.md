@@ -18,6 +18,13 @@ It runs in your browser. No install, no account, no build step.
 
 **Try it now: https://jmrashed.github.io/video-teleprompter/**
 
+<p align="center">
+<a href="https://github.com/jmrashed/video-teleprompter"><img src="https://img.shields.io/badge/%E2%AD%90_Star_this_project-ffc247?style=for-the-badge" alt="Star this project"></a>
+<a href="https://github.com/jmrashed/video-teleprompter/fork"><img src="https://img.shields.io/badge/Fork_it-27272f?style=for-the-badge&logo=github" alt="Fork this project"></a>
+</p>
+
+<p align="center">If it helps your videos, a star helps other people find it.</p>
+
 **Help wanted:** pick a [good first issue](https://github.com/jmrashed/video-teleprompter/contribute) or test the app on your phone. Questions and ideas go in [Discussions](https://github.com/jmrashed/video-teleprompter/discussions).
 
 ![Video Teleprompter showing a script with amber reading arrows](docs/screenshot.png)

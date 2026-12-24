@@ -172,14 +172,21 @@ dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 24px; margin: 0; 
 dt { font-weight: 700; color: var(--cue); }
 dd { margin: 0; }
 
-@media (max-height: 500px) {
-    .dock { bottom: 4px; padding: 6px 10px; gap: 6px 14px; }
-    .name { display: none; }
-}
 @media (max-width: 700px) {
     .keys-only { display: none; }
     #speed { display: none; }
     .dock { gap: 8px 16px; padding: 10px; }
+}
+/* Sideways phones: one slim row, so more of the speech stays visible.
+   Keep this after the width rules so it wins when both match. */
+@media (max-height: 500px) {
+    .dock { bottom: 4px; padding: 6px 8px; gap: 6px 10px; border-radius: 16px; }
+    .group { gap: 4px; }
+    button { min-width: 40px; height: 40px; padding: 0 8px; font-size: 14px; }
+    #play-button { width: 84px; height: 40px; font-size: 15px; }
+    output { min-width: 2em; font-size: 14px; }
+    #time-left { font-size: 13px; }
+    .name, .long, .keys-only, #speed { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
     .dock { transition: none; }

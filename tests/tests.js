@@ -37,6 +37,10 @@ addEventListener("load", () => setTimeout(async () => {
         ok("mirror restores on load", document.body.classList.contains("mirror"));
         key("KeyM");
         ok("mirror toggles off and saves", !document.body.classList.contains("mirror") && savedMirror() === false);
+        click("mirror");
+        ok("mirror button toggles on", document.body.classList.contains("mirror"));
+        click("mirror");
+        ok("mirror button toggles off", !document.body.classList.contains("mirror"));
 
         HTMLAnchorElement.prototype.click = function () {}; // no real download in tests
         await cameraOn(); ok("camera starts", !!camera && !recordButton.hidden);

@@ -77,6 +77,11 @@ addEventListener("load", () => setTimeout(async () => {
         let threw = false;
         try { applyConfig("{}"); } catch { threw = true; }
         ok("rejects a file without a script", threw);
+
+        useText("a\r\n\r\n\r\nb");
+        ok("cleans up line endings and blank lines", speech.textContent === "a\n\nb");
+        await openFile(new File(["x"], "a.exe"));
+        ok("rejects unsupported file types", !$("toast").hidden && $("toast-text").textContent.includes("use a .txt, .md or .json file"));
     } catch (error) {
         ok("no crash: " + error.message, false);
     }

@@ -65,7 +65,9 @@ body {
 
 /* Project links: out of the way while reading or recording */
 .github { position: fixed; top: 14px; right: 14px; z-index: 1; display: flex; gap: 8px; }
-.github a {
+.github a, .github button {
+    min-width: 0;
+    height: auto;
     padding: 8px 14px;
     border-radius: 12px;
     background: var(--key);
@@ -75,6 +77,8 @@ body {
 }
 .github a:hover { background: #363641; }
 .github a:focus-visible { outline: 3px solid var(--cue); outline-offset: 2px; }
+#share-button { display: inline-flex; align-items: center; gap: 6px; color: var(--cue); font-weight: 700; }
+#share-button svg { width: 16px; height: 16px; }
 .idle .github, body:has(#recording:not(:empty)) .github { display: none; }
 
 /* Reading marker: look here, close to the camera */
@@ -206,6 +210,66 @@ button:disabled:hover { background: var(--key); }
     border-radius: 14px;
     background: var(--key);
 }
+/* Share panel */
+#share { width: min(600px, calc(100% - 24px)); padding: 22px; }
+#share h2 { margin: 0; font-size: 22px; }
+#share p { margin: 0 0 6px; color: var(--muted); line-height: 1.45; }
+.share-targets {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+}
+@media (min-width: 620px) {
+    .share-targets { grid-template-columns: repeat(7, 1fr); }
+}
+.share-targets a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 4px;
+    border-radius: 14px;
+    color: var(--text);
+    font-size: 14px;
+    text-decoration: none;
+}
+.share-targets a:hover { background: var(--key); }
+.share-targets a:focus-visible { outline: 3px solid var(--cue); outline-offset: -3px; }
+.share-targets span {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--key);
+    color: #fff;
+    transition: transform .15s;
+}
+.share-targets a:hover span { transform: scale(1.08); }
+.share-targets svg { width: 24px; height: 24px; fill: currentColor; }
+[data-network="x"] span { background: var(--text); color: #000; }
+[data-network="linkedin"] span { background: #0a66c2; }
+[data-network="facebook"] span { background: #0866ff; }
+[data-network="reddit"] span { background: #ff4500; }
+[data-network="whatsapp"] span { background: #25d366; }
+[data-network="telegram"] span { background: #26a5e4; }
+[data-network="email"] span { color: var(--cue); }
+svg.line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.share-link { display: flex; gap: 8px; margin-top: 6px; }
+.share-link input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--black);
+    color: var(--text);
+    font: inherit;
+    font-size: 15px;
+}
+#copy-link { min-width: 120px; }
+
 dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 24px; margin: 0; }
 dt { font-weight: 700; color: var(--cue); }
 dd { margin: 0; }
@@ -227,5 +291,6 @@ dd { margin: 0; }
     .name, .long, .keys-only, #speed, #time-left { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .dock { transition: none; }
+    .dock, .share-targets span { transition: none; }
+    .share-targets a:hover span { transform: none; }
 }

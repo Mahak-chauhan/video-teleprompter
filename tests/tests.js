@@ -64,6 +64,36 @@ addEventListener("load", () => setTimeout(async () => {
         ok("cleans up line endings and blank lines", speech.textContent === "a\n\nb");
         await openFile(new File(["x"], "a.exe"));
         ok("rejects unsupported file types", !$("toast").hidden && $("toast-text").textContent.includes("use a .txt, .md or .json file"));
+
+        const stub = (object, name, value) => Object.defineProperty(object, name, { value, configurable: true, writable: true });
+        const links = [...document.querySelectorAll("[data-network]")];
+        $("share-button").click();
+        ok("share opens the share panel", $("share").open);
+        ok("opened from a file, share links point to the live page",
+            links.every(link => link.href.includes(encodeURIComponent(livePage))) && $("share-url").value === livePage);
+        ok("every share link is a web or mail address", links.length === 7 && links.every(link => /^(https|mailto):/.test(link.href)));
+        let copied = null;
+        stub(navigator, "clipboard", { writeText: async text => { copied = text; } });
+        await copyLink();
+        ok("copy link copies the address", copied === livePage && copyButton.textContent.startsWith("Copied"));
+        stub(navigator, "clipboard", { writeText: async () => { throw new Error("blocked"); } });
+        await copyLink();
+        ok("blocked clipboard selects the link to copy by hand",
+            document.activeElement === $("share-url") && copyButton.textContent.startsWith("Press"));
+        $("share").close();
+
+        let shared = null;
+        const realMatchMedia = window.matchMedia;
+        stub(navigator, "share", async data => { shared = data; });
+        window.matchMedia = () => ({ matches: true });
+        $("share-button").click(); await sleep(0);
+        ok("touch screens use the system share sheet", shared?.url === livePage && !$("share").open);
+        stub(navigator, "share", async () => { throw new Error("not allowed"); });
+        $("share-button").click(); await sleep(0);
+        ok("a failed share sheet falls back to the panel", $("share").open);
+        $("share").close();
+        window.matchMedia = realMatchMedia;
+        delete navigator.share;
     } catch (error) {
         ok("no crash: " + error.message, false);
     }

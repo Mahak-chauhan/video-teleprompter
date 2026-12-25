@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Share button: the system share sheet on phones, or a panel with the main networks and a copy-link button
+- Social preview image for links to the page (`docs/social-preview.png`, made from `docs/social-preview.html`)
 - Remember the mirror setting after reload (#4)
 - Mirror button in the controls, for phones and tablets (#15)
 - MP4 recordings use AAC audio where the browser supports it, so they play on iPhone and in QuickTime (#14)

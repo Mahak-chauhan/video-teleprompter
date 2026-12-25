@@ -1,6 +1,9 @@
 # Contributing
 
-Bug reports, ideas and pull requests are welcome.
+Bug reports, ideas and pull requests are welcome. Pick an issue labelled
+[good first issue](https://github.com/jmrashed/video-teleprompter/labels/good%20first%20issue) or
+[help wanted](https://github.com/jmrashed/video-teleprompter/labels/help%20wanted), and comment on it
+so nobody else starts the same work. For anything bigger than a small fix, open an issue first.
 
 ## Run it
 
@@ -15,9 +18,83 @@ python tests/run_tests.py
 Needs Python 3 and Chrome or Edge. Set `BROWSER` to the browser's path if it is not found.
 Add a check to `tests/tests.js` when you fix a bug or add behaviour.
 
-## Guidelines
+## Ground rules
 
-- Plain HTML, CSS and JavaScript. No frameworks or build step.
+- Plain HTML, CSS and JavaScript. No frameworks, no build step, no dependencies.
 - The page must keep working when opened by double-click.
-- Files, HTML ids and CSS classes: `kebab-case`. JavaScript: `camelCase`.
+- Files, HTML ids and CSS classes use `kebab-case`. JavaScript uses `camelCase`.
 - One change per pull request. Say what you tested and in which browser.
+- Be kind. See the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Workflow
+
+### 1. Fork and clone
+
+```bash
+gh repo fork jmrashed/video-teleprompter --clone
+cd video-teleprompter
+```
+
+This sets `origin` to your fork and `upstream` to this repository.
+
+### 2. Create a branch
+
+Start from a fresh `main` and name the branch `type/short-description`, lower case, words joined by hyphens.
+Add the issue number when there is one.
+
+```bash
+git checkout main
+git pull upstream main
+git checkout -b fix/mp4-audio-codec-14
+```
+
+| Type | Use for |
+|---|---|
+| `feat/` | A new feature |
+| `fix/` | A bug fix |
+| `docs/` | README, guides, comments |
+| `test/` | Tests only |
+| `chore/` | CI, tooling, housekeeping |
+
+### 3. Commit
+
+Commits follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): summary`.
+The summary is in the imperative mood, under 72 characters, with no full stop. The scope is optional:
+`recorder`, `teleprompter`, `css`, `tests`, `ci`, `docs`.
+
+```
+feat(teleprompter): add Mirror button to the dock
+fix(recorder): prefer AAC audio when saving MP4
+docs: explain the branch and commit conventions
+test: cover text cleanup and the file-type check
+chore(ci): build the release zip on a version tag
+```
+
+Add a body when the summary cannot explain *why*, and end with `Closes #14` when the change finishes an issue.
+A breaking change gets `!` after the type, for example `feat!: drop .json config files`.
+Keep one logical change per commit; small commits are easier to review and revert.
+
+### 4. Before you push
+
+- Run `python tests/run_tests.py` and make sure every line says `PASS`.
+- Add a check to `tests/tests.js` when you fix a bug or add behaviour.
+- Open `index.html` by double-click and confirm the page still works without a web server.
+- Rebase on `upstream/main` before your first push if it moved: `git fetch upstream && git rebase upstream/main`.
+  After review has started, use `git merge upstream/main` instead, so reviewers keep their comments.
+
+### 5. Open a pull request
+
+```bash
+git push -u origin fix/mp4-audio-codec-14
+gh pr create --web
+```
+
+- Title it like a commit: `fix(recorder): prefer AAC audio when saving MP4`. A check on the pull request enforces this.
+- Fill in the template: what changed and why, and which browser and device you tested in.
+- One change per pull request. Unrelated fixes go in their own pull request.
+- Link the issue with `Closes #14` in the description.
+- Add one line under **Unreleased** in [CHANGELOG.md](CHANGELOG.md) if users will notice the change.
+- Reply to every review comment and push follow-up commits. Do not force-push once review has started.
+
+Pull requests are squash-merged, so the pull request title becomes the commit on `main`.
+Releases are tagged `vMAJOR.MINOR.PATCH` and listed in [CHANGELOG.md](CHANGELOG.md).

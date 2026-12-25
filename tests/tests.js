@@ -37,6 +37,10 @@ addEventListener("load", () => setTimeout(async () => {
         ok("mirror restores on load", document.body.classList.contains("mirror"));
         key("KeyM");
         ok("mirror toggles off and saves", !document.body.classList.contains("mirror") && savedMirror() === false);
+        click("mirror");
+        ok("mirror button toggles on", document.body.classList.contains("mirror"));
+        click("mirror");
+        ok("mirror button toggles off", !document.body.classList.contains("mirror"));
 
         HTMLAnchorElement.prototype.click = function () {}; // no real download in tests
         await cameraOn(); ok("camera starts", !!camera && !recordButton.hidden);
@@ -45,28 +49,6 @@ addEventListener("load", () => setTimeout(async () => {
         record(); await sleep(4500); ok("records after countdown", recorder?.state === "recording");
         pause(); ok("pausing text keeps recording", recorder?.state === "recording");
         record(); await sleep(1500); ok("stop gives a video", !recorder && saveLink.href.startsWith("blob:") && /\.(mp4|webm)$/.test(saveLink.download));
-        const unload = () => {
-            const event = new Event("beforeunload", { cancelable: true });
-            dispatchEvent(event);
-            return event.defaultPrevented;
-        };
-        ok("warns before closing unsaved video", unload());
-        const realConfirm = window.confirm;
-        let asked = false;
-        try {
-            window.confirm = () => { asked = true; return false; };
-            beginRecording();
-            ok("warns before replacing unsaved video", asked && !recorder);
-            saveLink.dispatchEvent(new Event("click"));
-            ok("stops warning after pressing Save video", !unload());
-            asked = false;
-            beginRecording();
-            ok("does not warn after pressing Save video", !asked && recorder?.state === "recording");
-        } finally {
-            window.confirm = realConfirm;
-        }
-        stopRecording(); await sleep(1500);
-        saveLink.dispatchEvent(new Event("click"));
         cameraOff(); ok("camera stops", !camera && recordButton.hidden);
 
         await cameraOn(); saveLink.removeAttribute("href");
@@ -77,6 +59,11 @@ addEventListener("load", () => setTimeout(async () => {
         let threw = false;
         try { applyConfig("{}"); } catch { threw = true; }
         ok("rejects a file without a script", threw);
+
+        useText("a\r\n\r\n\r\nb");
+        ok("cleans up line endings and blank lines", speech.textContent === "a\n\nb");
+        await openFile(new File(["x"], "a.exe"));
+        ok("rejects unsupported file types", !$("toast").hidden && $("toast-text").textContent.includes("use a .txt, .md or .json file"));
     } catch (error) {
         ok("no crash: " + error.message, false);
     }

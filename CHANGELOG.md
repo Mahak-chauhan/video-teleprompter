@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Remember the mirror setting after reload (#4)
+- Warn before an unsaved video is lost (#9)
+- Contributor workflow in CONTRIBUTING.md, pull request title check, security policy
+
 ## 1.1.0
 
 - Record video inside the app, with the camera shown behind the script

@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Video Teleprompter</title>
+<meta name="description" content="A free browser-based teleprompter for recording videos or going live while reading a script. No sign-up, no install, and everything stays on your device.">
+<meta property="og:title" content="Video Teleprompter">
+<meta property="og:description" content="A free browser-based teleprompter for recording videos or going live while reading a script. No sign-up, no install, and everything stays on your device.">
+<meta property="og:image" content="docs/screenshot.png">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 
 <link href="css/teleprompter.css" rel="stylesheet">
@@ -56,6 +60,7 @@
         <button data-action="paste">Paste<span class="long"> script</span></button>
         <button data-action="open" title="Open a .txt, .md or .json file">Open<span class="long"> file</span></button>
         <input type="file" id="file-input" accept=".txt,.md,.markdown,.json,text/plain,text/markdown,application/json" hidden>
+        <button data-action="mirror" title="Mirror the text, for teleprompter glass (M)" aria-pressed="false">Mirror</button>
         <button data-action="fullscreen" title="Full screen (F)" aria-label="Full screen">⛶</button>
         <button data-action="help" class="keys-only" title="Keyboard shortcuts" aria-label="Keyboard shortcuts">?</button>
     </div>

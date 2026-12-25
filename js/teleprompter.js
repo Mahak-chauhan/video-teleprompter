@@ -34,6 +34,7 @@ function render() {
     };
     for (const name in off) document.querySelector(`[data-action="${name}"]`).disabled = off[name];
     playButton.disabled = !ready;
+    document.querySelector('[data-action="mirror"]').setAttribute("aria-pressed", document.body.classList.contains("mirror"));
 }
 
 function animate(now) {
@@ -152,6 +153,7 @@ function changeFont(direction) {
 
 function toggleMirror() {
     document.body.classList.toggle("mirror");
+    render();
     savePrefs();
 }
 
@@ -375,6 +377,7 @@ const buttonActions = {
     bigger: () => changeFont(1),
     paste: openEditor,
     open: () => $("file-input").click(),
+    mirror: toggleMirror,
     fullscreen,
     help: () => { pause(); $("help").showModal(); }
 };

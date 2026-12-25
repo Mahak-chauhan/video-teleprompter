@@ -45,6 +45,7 @@ It runs in your browser. No install, no account, no build step.
 - Drag, mouse wheel or keys to move through the text
 - Mirror mode for teleprompter glass, and full screen
 - Keeps the screen awake where the browser supports it
+- Share button: the phone's share sheet, or X, LinkedIn, Facebook, Reddit, WhatsApp, Telegram, email and a copy-link button
 
 ## Quick start
 
@@ -103,7 +104,8 @@ Note that `data/script.json` is then public.
 
 Your script and your videos stay on your device; the page does not upload them. The camera and
 microphone are used only after you press **Camera** and allow them. The only outside request is for
-the font from Google Fonts. Without internet, the page uses Verdana.
+the font from Google Fonts. Without internet, the page uses Verdana. **Share** sends nothing by itself: a site
+opens only when you pick it, and it receives only the link to this page, never your script.
 
 ## Browser support
 
@@ -118,6 +120,7 @@ depending on the browser. Reports from other browsers and phones are welcome.
 | `css/teleprompter.css` | Colours, fonts, sizes |
 | `js/teleprompter.js` | Scrolling, controls, loading scripts |
 | `js/recorder.js` | Camera preview and video recording |
+| `js/share.js` | Share button and share panel |
 | `data/script.json` | Default speech and settings |
 | `tests/` | Browser tests and report checks |
 | `scripts/ai_report.py` | Report of how much work AI agents did |

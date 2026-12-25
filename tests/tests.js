@@ -45,6 +45,28 @@ addEventListener("load", () => setTimeout(async () => {
         record(); await sleep(4500); ok("records after countdown", recorder?.state === "recording");
         pause(); ok("pausing text keeps recording", recorder?.state === "recording");
         record(); await sleep(1500); ok("stop gives a video", !recorder && saveLink.href.startsWith("blob:") && /\.(mp4|webm)$/.test(saveLink.download));
+        const unload = () => {
+            const event = new Event("beforeunload", { cancelable: true });
+            dispatchEvent(event);
+            return event.defaultPrevented;
+        };
+        ok("warns before closing unsaved video", unload());
+        const realConfirm = window.confirm;
+        let asked = false;
+        try {
+            window.confirm = () => { asked = true; return false; };
+            beginRecording();
+            ok("warns before replacing unsaved video", asked && !recorder);
+            saveLink.dispatchEvent(new Event("click"));
+            ok("stops warning after pressing Save video", !unload());
+            asked = false;
+            beginRecording();
+            ok("does not warn after pressing Save video", !asked && recorder?.state === "recording");
+        } finally {
+            window.confirm = realConfirm;
+        }
+        stopRecording(); await sleep(1500);
+        saveLink.dispatchEvent(new Event("click"));
         cameraOff(); ok("camera stops", !camera && recordButton.hidden);
 
         await cameraOn(); saveLink.removeAttribute("href");

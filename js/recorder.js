@@ -3,6 +3,7 @@ const preview = $("preview"), cameraButton = $("camera-button"), recordButton = 
 let camera = null;          // the live MediaStream
 let recorder = null;
 let waiting = false;        // Record was pressed, the countdown is still running
+let unsaved = false;
 let recordTimer, screenLock;
 
 async function cameraOn() {
@@ -38,6 +39,11 @@ function cameraOff() {
 // shortcut: the video is held in memory until you stop; write it to disk in pieces if long takes crash phones
 function beginRecording() {
     waiting = false;
+    if (unsaved && !confirm("Your last video may not be saved. Record again and replace it?")) {
+        recordButton.textContent = "● Record";
+        pause();
+        return;
+    }
     const type = ["video/mp4", "video/webm;codecs=vp9,opus", "video/webm"].find(t => MediaRecorder.isTypeSupported(t));
     const parts = [];
     let seconds = 0;
@@ -79,6 +85,7 @@ function save(video) {
     saveLink.download = `teleprompter-${new Date().toISOString().slice(0, 19).replace(/:/g, "-")}.${video.type.includes("mp4") ? "mp4" : "webm"}`;
     saveLink.hidden = false; // stays, in case the automatic download is blocked
     saveLink.click();
+    unsaved = true;
     toast("Video saved to your downloads");
 }
 
@@ -99,8 +106,9 @@ addEventListener("scrollstop", () => {
     waiting = false;
     recordButton.textContent = "● Record";
 });
-addEventListener("beforeunload", e => { if (recorder) e.preventDefault(); });
+addEventListener("beforeunload", e => { if (recorder || unsaved) e.preventDefault(); });
 
 cameraButton.addEventListener("click", () => camera ? cameraOff() : cameraOn());
 recordButton.addEventListener("click", record);
+saveLink.addEventListener("click", () => { unsaved = false; });
 cameraButton.hidden = !(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);

@@ -3,7 +3,11 @@
 ## Unreleased
 
 - Remember the mirror setting after reload (#4)
-- Warn before an unsaved video is lost (#9)
+- Mirror button in the controls, for phones and tablets (#15)
+- MP4 recordings use AAC audio where the browser supports it, so they play on iPhone and in QuickTime (#14)
+- Page description and social preview tags (#18)
+- Release zip built automatically on a version tag (#17)
+- Tests for text cleanup and the file-type check (#16)
 - Contributor workflow in CONTRIBUTING.md, pull request title check, security policy
 
 ## 1.1.0

@@ -1,12 +1,9 @@
 name: AI disclosure
-# pull_request_target gives write access on fork pull requests, so it can label them.
-# Never check out or run code from the pull request in this workflow.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, edited, reopened, synchronize]
 permissions:
-  issues: write
-  pull-requests: write
+  contents: read
 jobs:
   disclose:
     if: github.event.pull_request.user.type != 'Bot'
@@ -23,27 +20,8 @@ jobs:
 
             if (ticked.length !== 1) {
               core.setFailed(`Tick exactly one box under "AI involvement" in the description (found ${ticked.length}). ${help}`);
-              return;
+            } else if (ticked[0] !== "none" && !agent) {
+              core.setFailed(`Fill in "Agent and model" for ${ticked[0]}, for example "Claude Code (Claude Opus 5.5)". ${help}`);
+            } else {
+              await core.summary.addRaw(`AI involvement: **${ticked[0]}**${agent ? ` (${agent})` : ""}`).write();
             }
-            const level = ticked[0];
-            if (level !== "none" && !agent) {
-              core.setFailed(`Fill in "Agent and model" for ${level}, for example "Claude Code (Claude Opus 5.5)". ${help}`);
-              return;
-            }
-
-            const colors = { none: "c5def5", assisted: "fbca04", agent: "d93f0b" };
-            const wanted = `ai: ${level}`;
-            try {
-              await github.rest.issues.getLabel({ ...context.repo, name: wanted });
-            } catch {
-              await github.rest.issues.createLabel({ ...context.repo, name: wanted, color: colors[level],
-                description: "AI involvement disclosed in the pull request" });
-            }
-            const number = context.payload.pull_request.number;
-            for (const { name } of context.payload.pull_request.labels) {
-              if (name.startsWith("ai: ") && name !== wanted) {
-                await github.rest.issues.removeLabel({ ...context.repo, issue_number: number, name });
-              }
-            }
-            await github.rest.issues.addLabels({ ...context.repo, issue_number: number, labels: [wanted] });
-            core.summary.addRaw(`AI involvement: **${level}**${agent ? ` (${agent})` : ""}`).write();

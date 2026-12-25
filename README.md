@@ -119,7 +119,8 @@ depending on the browser. Reports from other browsers and phones are welcome.
 | `js/teleprompter.js` | Scrolling, controls, loading scripts |
 | `js/recorder.js` | Camera preview and video recording |
 | `data/script.json` | Default speech and settings |
-| `tests/` | Browser tests |
+| `tests/` | Browser tests and report checks |
+| `scripts/ai_report.py` | Report of how much work AI agents did |
 
 ## Roadmap
 
@@ -142,6 +143,7 @@ Bug reports, ideas and pull requests are welcome. Pick a
 [good first issue](https://github.com/jmrashed/video-teleprompter/labels/good%20first%20issue) or a
 [help wanted](https://github.com/jmrashed/video-teleprompter/labels/help%20wanted) issue.
 Branch names, commit messages, tests and the pull request steps are in [CONTRIBUTING.md](CONTRIBUTING.md).
+AI tools and coding agents are welcome; say how much they did, as [AI contributions](docs/AI_CONTRIBUTIONS.md) explains.
 
 ## Contributors
 

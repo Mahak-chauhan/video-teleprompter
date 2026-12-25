@@ -1,0 +1,40 @@
+# Instructions for AI coding agents
+
+This file is for AI agents working in this repository. People should read [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## The project
+
+A teleprompter that runs in the browser. Plain HTML, CSS and JavaScript: no frameworks, no build step,
+no dependencies. The page must keep working when `index.html` is opened by double-click.
+
+| Path | What it holds |
+|---|---|
+| `index.html` | Buttons and page layout |
+| `css/teleprompter.css` | Colours, fonts, sizes |
+| `js/teleprompter.js` | Scrolling, controls, loading scripts |
+| `js/recorder.js` | Camera preview and video recording |
+| `tests/tests.js` | Browser tests, run by `tests/run_tests.py` |
+
+## Rules
+
+- Follow [CONTRIBUTING.md](CONTRIBUTING.md) for branch names, commit messages and pull request titles.
+  Titles are checked: `type(scope): summary`.
+- Run `python tests/run_tests.py` before you finish. Every line must say `PASS`.
+- Add a check to `tests/tests.js` when you fix a bug or add behaviour.
+- One change per pull request. Do not merge or force-push; a person reviews and merges.
+
+## Disclose your work
+
+This project tracks how much of its work AI agents do. See [docs/AI_CONTRIBUTIONS.md](docs/AI_CONTRIBUTIONS.md).
+
+1. End every commit you write with a trailer naming yourself and your model:
+
+   ```
+   Assisted-by: <agent> (<model>)
+   ```
+
+   For example `Assisted-by: Claude Code (claude-opus-5-5)` or `Assisted-by: Codex (gpt-5-codex)`.
+   Keep any `Co-authored-by:` line your tool adds.
+2. When you open or fill in a pull request, keep the **AI involvement** section of the template.
+   Tick **Agent** if you wrote most of the change, otherwise **Assisted**, and fill in **Agent and model**.
+   Never tick **None**.

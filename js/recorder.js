@@ -38,7 +38,7 @@ function cameraOff() {
 // shortcut: the video is held in memory until you stop; write it to disk in pieces if long takes crash phones
 function beginRecording() {
     waiting = false;
-    const type = ["video/mp4", "video/webm;codecs=vp9,opus", "video/webm"].find(t => MediaRecorder.isTypeSupported(t));
+    const type = ["video/mp4;codecs=avc1,mp4a.40.2", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm"].find(t => MediaRecorder.isTypeSupported(t));
     const parts = [];
     let seconds = 0;
     try {

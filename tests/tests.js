@@ -7,6 +7,8 @@ addEventListener("load", () => setTimeout(async () => {
     const long = Array(30).fill("A line of the speech that is long enough to wrap on screen.").join("\n\n");
 
     try {
+        ok("recording timestamp uses local time after midnight",
+            recordingTimestamp(new Date(2026, 0, 2, 0, 5, 9)) === "2026-01-02T00-05-09");
         useText(long);
         ok("loads a script", ready && speech.textContent === long);
         const top = position;

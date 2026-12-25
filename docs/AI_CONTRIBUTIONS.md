@@ -41,7 +41,7 @@ If you are unsure, pick the higher level.
 
 - **On every pull request**, the [AI disclosure](../.github/workflows/ai-disclosure.yml) check reads the
   template. It fails until exactly one level is ticked and, for Assisted or Agent, the agent is named.
-  It then labels the pull request `ai: none`, `ai: assisted` or `ai: agent`.
+  Editing the description runs it again.
 - **The report** counts merged pull requests and changed lines (additions plus deletions) for each level
   and each agent. Run it from the Actions tab (**AI report**, also run on the first day of each month,
   shown in the run summary), or locally with [GitHub CLI](https://cli.github.com/) signed in:
@@ -52,7 +52,7 @@ If you are unsure, pick the higher level.
 
 The report decides each pull request's level from the first of these that it finds:
 
-1. An `ai: …` label.
+1. An `ai: none`, `ai: assisted` or `ai: agent` label, which maintainers can add by hand.
 2. The ticked box in the description.
 3. An AI agent's account as the pull request author, such as `Copilot`.
 4. AI signatures in the commits or description: an `Assisted-by:` trailer, a `Co-authored-by:` line from a
@@ -68,6 +68,6 @@ The report decides each pull request's level from the first of these that it fin
 
 ## For maintainers
 
-- To correct a level, edit the tick in the pull request description. The check runs again and fixes the label.
+- To correct a level, edit the tick in the pull request description, or add an `ai: …` label, which the report prefers.
 - To fill in an older pull request, add the right `ai: …` label by hand. The report prefers labels.
 - Add new agent signatures to `AGENT_SIGNATURES` in [scripts/ai_report.py](../scripts/ai_report.py).

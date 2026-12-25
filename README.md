@@ -145,6 +145,17 @@ Branch names, commit messages, tests and the pull request steps are in [CONTRIBU
 
 ## Contributors
 
-[![Contributors](https://contrib.rocks/image?repo=jmrashed/video-teleprompter)](https://github.com/jmrashed/video-teleprompter/graphs/contributors)
+Thanks to everyone who has helped build this:
+
+<table>
+  <tr>
+    <td align="center"><a href="https://github.com/jmrashed"><img src="https://avatars.githubusercontent.com/u/8583051?v=4&s=80" width="80" alt=""><br><sub>jmrashed</sub></a></td>
+    <td align="center"><a href="https://github.com/sumitkhond111-del"><img src="https://avatars.githubusercontent.com/u/244887997?v=4&s=80" width="80" alt=""><br><sub>sumitkhond111-del</sub></a></td>
+    <td align="center"><a href="https://github.com/Mahak-chauhan"><img src="https://avatars.githubusercontent.com/u/172356613?v=4&s=80" width="80" alt=""><br><sub>Mahak-chauhan</sub></a></td>
+    <td align="center"><a href="https://github.com/AtharvKhanna"><img src="https://avatars.githubusercontent.com/u/87224457?v=4&s=80" width="80" alt=""><br><sub>AtharvKhanna</sub></a></td>
+  </tr>
+</table>
+
+See the [full contributor graph](https://github.com/jmrashed/video-teleprompter/graphs/contributors).
 
 Released under the [MIT License](LICENSE).

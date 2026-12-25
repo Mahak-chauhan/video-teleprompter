@@ -9,6 +9,7 @@
 - Release zip built automatically on a version tag (#17)
 - Tests for text cleanup and the file-type check (#16)
 - Contributor workflow in CONTRIBUTING.md, pull request title check, security policy
+- AI involvement disclosure on pull requests, `AGENTS.md` for coding agents, and an AI contribution report
 
 ## 1.1.0
 

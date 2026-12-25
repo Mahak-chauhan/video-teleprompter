@@ -13,9 +13,11 @@ Open `index.html`. There is nothing to build or install.
 
 ```
 python tests/run_tests.py
+python -m unittest discover tests
 ```
 
-Needs Python 3 and Chrome or Edge. Set `BROWSER` to the browser's path if it is not found.
+The first runs the page in a browser and needs Python 3 and Chrome or Edge; set `BROWSER` to the browser's path
+if it is not found. The second checks the AI report script.
 Add a check to `tests/tests.js` when you fix a bug or add behaviour.
 
 ## Ground rules
@@ -24,6 +26,7 @@ Add a check to `tests/tests.js` when you fix a bug or add behaviour.
 - The page must keep working when opened by double-click.
 - Files, HTML ids and CSS classes use `kebab-case`. JavaScript uses `camelCase`.
 - One change per pull request. Say what you tested and in which browser.
+- AI tools and coding agents are welcome. Say how much they did: see [AI contributions](docs/AI_CONTRIBUTIONS.md).
 - Be kind. See the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Workflow
@@ -71,6 +74,8 @@ chore(ci): build the release zip on a version tag
 ```
 
 Add a body when the summary cannot explain *why*, and end with `Closes #14` when the change finishes an issue.
+If AI helped write the commit, add an `Assisted-by: <agent> (<model>)` trailer, as
+[AI contributions](docs/AI_CONTRIBUTIONS.md) shows.
 A breaking change gets `!` after the type, for example `feat!: drop .json config files`.
 Keep one logical change per commit; small commits are easier to review and revert.
 
@@ -90,7 +95,8 @@ gh pr create --web
 ```
 
 - Title it like a commit: `fix(recorder): prefer AAC audio when saving MP4`. A check on the pull request enforces this.
-- Fill in the template: what changed and why, and which browser and device you tested in.
+- Fill in the template: what changed and why, which browser and device you tested in, and how much AI did.
+  A check on the pull request requires the AI involvement box.
 - One change per pull request. Unrelated fixes go in their own pull request.
 - Link the issue with `Closes #14` in the description.
 - Add one line under **Unreleased** in [CHANGELOG.md](CHANGELOG.md) if users will notice the change.

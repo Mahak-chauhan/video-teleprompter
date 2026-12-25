@@ -1,0 +1,16 @@
+name: AI report
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 1 * *"
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 scripts/ai_report.py >> "$GITHUB_STEP_SUMMARY"
+        env:
+          GH_TOKEN: ${{ github.token }}

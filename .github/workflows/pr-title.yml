@@ -1,0 +1,15 @@
+name: PR title
+on:
+  pull_request:
+    types: [opened, edited, synchronize]
+permissions:
+  contents: read
+jobs:
+  conventional:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          echo "$TITLE" | grep -Eq '^(feat|fix|docs|test|chore|ci|refactor)(\([a-z-]+\))?!?: .+' \
+            || { echo "Title must look like 'fix(recorder): short summary'. See CONTRIBUTING.md."; exit 1; }

@@ -125,9 +125,9 @@ depending on the browser. Reports from other browsers and phones are welcome.
 
 | When | Plan |
 |---|---|
-| Now | Test on [iPhone](https://github.com/jmrashed/video-teleprompter/issues/1), [Firefox and Android](https://github.com/jmrashed/video-teleprompter/issues/2); [remember mirror](https://github.com/jmrashed/video-teleprompter/issues/4); [words per minute](https://github.com/jmrashed/video-teleprompter/issues/5) |
-| Next | [Bangla](https://github.com/jmrashed/video-teleprompter/issues/3); [translations](https://github.com/jmrashed/video-teleprompter/issues/6); [unsaved video warning](https://github.com/jmrashed/video-teleprompter/issues/9) |
-| Later | [Local font](https://github.com/jmrashed/video-teleprompter/issues/7); [offline app](https://github.com/jmrashed/video-teleprompter/issues/8); [long recordings](https://github.com/jmrashed/video-teleprompter/issues/10) |
+| Now | [Unsaved-video warning bug](https://github.com/jmrashed/video-teleprompter/issues/13); [MP4 audio on iPhone](https://github.com/jmrashed/video-teleprompter/issues/14); [Mirror button](https://github.com/jmrashed/video-teleprompter/issues/15); [local font](https://github.com/jmrashed/video-teleprompter/issues/7); test on [iPhone](https://github.com/jmrashed/video-teleprompter/issues/1), [Firefox and Android](https://github.com/jmrashed/video-teleprompter/issues/2) |
+| Next | [More tests](https://github.com/jmrashed/video-teleprompter/issues/16); [release zip](https://github.com/jmrashed/video-teleprompter/issues/17); [page preview tags](https://github.com/jmrashed/video-teleprompter/issues/18); [words per minute](https://github.com/jmrashed/video-teleprompter/issues/5); [Bangla](https://github.com/jmrashed/video-teleprompter/issues/3) |
+| Later | [Translations](https://github.com/jmrashed/video-teleprompter/issues/6); [offline app](https://github.com/jmrashed/video-teleprompter/issues/8); [long recordings](https://github.com/jmrashed/video-teleprompter/issues/10) |
 
 This is a plan, not a promise of dates.
 
@@ -136,8 +136,15 @@ This is a plan, not a promise of dates.
 Get the latest zip from [Releases](https://github.com/jmrashed/video-teleprompter/releases/latest). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 Versions follow `major.minor.patch`.
 
+## Contributing
+
+Bug reports, ideas and pull requests are welcome. Pick a
+[good first issue](https://github.com/jmrashed/video-teleprompter/labels/good%20first%20issue) or a
+[help wanted](https://github.com/jmrashed/video-teleprompter/labels/help%20wanted) issue.
+Branch names, commit messages, tests and the pull request steps are in [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Contributors
 
 [![Contributors](https://contrib.rocks/image?repo=jmrashed/video-teleprompter)](https://github.com/jmrashed/video-teleprompter/graphs/contributors)
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) to join in. Released under the [MIT License](LICENSE).
+Released under the [MIT License](LICENSE).

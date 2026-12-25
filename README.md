@@ -125,8 +125,8 @@ depending on the browser. Reports from other browsers and phones are welcome.
 
 | When | Plan |
 |---|---|
-| Now | [Unsaved-video warning bug](https://github.com/jmrashed/video-teleprompter/issues/13); [MP4 audio on iPhone](https://github.com/jmrashed/video-teleprompter/issues/14); [Mirror button](https://github.com/jmrashed/video-teleprompter/issues/15); [local font](https://github.com/jmrashed/video-teleprompter/issues/7); test on [iPhone](https://github.com/jmrashed/video-teleprompter/issues/1), [Firefox and Android](https://github.com/jmrashed/video-teleprompter/issues/2) |
-| Next | [More tests](https://github.com/jmrashed/video-teleprompter/issues/16); [release zip](https://github.com/jmrashed/video-teleprompter/issues/17); [page preview tags](https://github.com/jmrashed/video-teleprompter/issues/18); [words per minute](https://github.com/jmrashed/video-teleprompter/issues/5); [Bangla](https://github.com/jmrashed/video-teleprompter/issues/3) |
+| Now | [Local font](https://github.com/jmrashed/video-teleprompter/issues/7); test on [iPhone](https://github.com/jmrashed/video-teleprompter/issues/1), [Firefox and Android](https://github.com/jmrashed/video-teleprompter/issues/2) |
+| Next | [Words per minute](https://github.com/jmrashed/video-teleprompter/issues/5); [Bangla](https://github.com/jmrashed/video-teleprompter/issues/3) |
 | Later | [Translations](https://github.com/jmrashed/video-teleprompter/issues/6); [offline app](https://github.com/jmrashed/video-teleprompter/issues/8); [long recordings](https://github.com/jmrashed/video-teleprompter/issues/10) |
 
 This is a plan, not a promise of dates.
